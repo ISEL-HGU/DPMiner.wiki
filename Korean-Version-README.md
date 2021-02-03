@@ -14,7 +14,14 @@
 
 ### 1. Repository list
 
-> Possible conditions
+![](https://lh4.googleusercontent.com/zYPwBbqpRVcsT3Qwl737KN8pncUSuIILx60DHDbR1gk-4vSwfJn8SWD5C1oxDIMg9HFH2DD5-0inKeiry8hS-9xMtOdUshfl38RWKwbAH29z_jkzJP32Q7kCrOrWbBEvC65tCv9InzU)
+
+사용자가 원하는 조건에 맞는 레파지토리 URL 리스트를 버전 관리 시스템 및 오픈 소스 저장소인 깃허브에서 추출한다. 
+
+URL 리스트를 추출하기 위해서 GitHub REST API 중 Search API를 사용한다. 깃허브에서 제공하는 Search API는 조건에 대한 정보를 쿼리 형식으로 송신을 하면 한 페이지에 100개의 레파지토리 URL 목록을 수신 받는다. 본 프레임워크는 여러 개의 쿼리를 통해 한 쿼리당 100개씩 레파지토리 URL 목록을 수집하여 조건에 해당하는 리파지토리 URL 을 수집한다. 
+
+
+> 사용 가능한 조건 
 >
 > - commit Count Base
 > - recent Date
@@ -43,6 +50,37 @@
 * **Commit message**
 
   커밋 메시지는 유지 보수와 협업을 효율적으로 하기 위해서 각 커밋의 중요한 keyword를 활용해서 기록합니다. 기본적으로 bug를 수정한 커밋일 경우 bug와 fix가 keyword로 들어가 있을 것이라 가정하고, 해당 commit hash를 수집 합니다. 만약 -l 옵션으로 사용자가 특정 키워드를 입력 값으로 주었다면, commit message에 사용자가 입력한 keyword가 있는 commit를 수집합니다.
+
+### 3. BIC
+
+![](https://lh3.googleusercontent.com/snJMhnNZigWXnEZgN7ThanUpe5bFGsSDShlRB_4Lzl7KgWM7yZdwxK6n3jmibYdU10hmIdHPsQ1sE8gTEBHLxkPDLj1alrWDcrJoIbd5vIu2XxtUxVLTqfNEdBeKE1qd1gnXjJPv6Uk)
+
+Patch에 해당되는 BFC (Bug Fix Commits) 를 수집한 뒤, BFC에 대하여 SZZ알고리즘을 적용하여 BIC(Bug Introducing Commits) 를 수집한다. 본 프레임워크는 2개의 SZZ 알고리즘은 제시한다. 
+
+- **B-SZZ**
+  B-SZZ 알고리즘은 버그를 수정한 커밋의 수정된 라인에 git blame을 실행하여 버그가 유입된 커밋을 찾는 알고리즘이다.
+
+  
+
+- **AG-SZZ**
+
+  AG-SZZ 알고리즘은 Annotation Graph를 이용하여 빈 라인 수정, format 변화, 주석 수정 그리고 너무 많은 파일을 한번에 수정하는 이상치(outlier) BFC를 제거한다. 제일 처음의 커밋부터 결함 수정 정보가 들어 있는 커밋까지 Annotation Graph를 만들고, 결함을 수정한 라인에 대하여 DFS알고리즘을 적용하여 결함 유발 라인을 찾아낸다
+
+  
+
+### 4. Metic
+
+![](https://lh6.googleusercontent.com/WU16C8pIyqoshlu-GoXm7u4lqq7-xLOjSp84rq15vUHPNbsD0ySlDot0g_dcctTgUjmtX08asTkZ75bzyeCMhIBNEh7976iB-Sw3XrQl2ZFIsR8dYEveSZYxp-eZockRlClOqTRpb10)
+
+메트릭은 결함 예측을 위한 소스 코드의 정보이다. 
+
+* **Characteristic Vector**<br>소스 코드의 구조 변화를 나타내는 메트릭.
+
+* **Bag of Words**<br>소스 코드와 커밋 메시지에서 문장을 단어 단위로 해체 한 후 단어의 출현 빈도수를 측정하는 메트릭
+
+* **Meta data**<br>개발자의 경험 등 기존의 결함 예측 논문에서 결함 발생과 연관이 있다고 증명된 메트릭. 
+
+  EX) 수정된 라인, 추가된 라인, 삭제된 라인, 수정된 chunk.... 
 
 
 
