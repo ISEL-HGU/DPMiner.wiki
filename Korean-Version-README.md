@@ -85,19 +85,6 @@ Patch에 해당되는 BFC (Bug Fix Commits) 를 수집한 뒤, BFC에 대하여 
 
 
 
-## How to build Gradle
-<pre><code> $ ./gradlew distZip </code></pre>
-or
-<pre><code> $ gradle distZip </code></pre>
-- 위의 command를 실행한 후, DPMiner.zip를 unzip 합니다. -> unzip "build/distributions/DPMiner.zip"
-- Executable file이 build/distributions/DPMiner/bin에 생성됩니다.
-- 그곳에 두개의 executable files이 있는데, 하나는DPMiner.bat이고 또 다른 하나는 DPMiner입니다.
-  Window용: DPMiner.bat    Linux or Mac OS용: DPMiner.
-
-만약 gradlew를 사용하서 build하는데 문제가 있다면, 아래의 명령어를 입력해주세요.
-<pre><code>$ gradle wrap</code></pre>
-
-
 ## Options
 ### Common options 
 
@@ -109,7 +96,7 @@ or
 
 ### 1. Repository list
 
-*Commend* : `findrepo`
+*Command* : `findrepo`
 
 | Option |    Description    |
 |:------:|:-----------------:|
@@ -119,38 +106,43 @@ or
 |   `-f`   |      fork Num     |
 |   `-l`   |   language Type   |
 | `-auth*` |     auth Token    |
-* \* : `-auth` is required.
+| `-o*`    |     output path    |
+* \* : `-auth` and `-o*` are required.
 
-<pre><code> findrepo -l java -auth "Auth Token" </code></pre>
+<pre><code>findrepo -o /Users/Desktop/repository -l java -auth "Auth Token" 
+findrepo -o /Users/Desktop/repository -c 2019-01-01..2020-01-15 -f 10..200 -auth "Auth Token"
+findrepo -o /Users/Desktop/repository -d 2019-01-01..2020-06-30 -cb over500 -auth "Auth Token"
+</code></pre>
+
 ### 2. Patch
 
-*Commend* : `patch`
+*Command* : `patch`
 
 
 | Option |               | Option |                                 |
 |:------:|:-------------:|:------:|:-------------------------------:|
 |  `-ij`  |    jira url   |  `-jk*`  |           jira keyword          |
 |  `-ik`  |     commit message   |   `-k`   | bug keyword (default : bug,fix) |
-|  `-ig`  | github issue |   `-l`   | issue bug label (default : big) |
+|  `-ig`  | github issue |   `-l`   | issue bug label (default : bug) |
 * One of `-ij`, `-ik` and `-ig` is mandatory
 * \* : `-jk` is required when using option `-ij`.
 
 ###### Jira example
-<pre><code> //patch -i "Github URL" -o "local directory path"/"ProjectName"/patch -ij -jk "Jira Key"
+<pre><code>//patch -i "Github URL" -o "local directory path"/"ProjectName"/patch -ij -jk "Jira Key"
 patch -i https://github.com/apache/juddi -o /Users/Desktop/juddi/patch -ij -jk JUDDI </code></pre>
 ###### Github example (-l option)
-<pre><code> //patch -i "Github URL" -o "local directory path"/"ProjectName"/patch -ig -l "issue keyword"
+<pre><code>//patch -i "Github URL" -o "local directory path"/"ProjectName"/patch -ig -l "issue keyword"
 patch -i https://github.com/apache/camel-quarkus -o /Users/Desktop/camel-quarkus/patch -ig 
 patch -i https://github.com/google/guava -o /Users/Desktop/camel-quarkus/patch -ig -l type=defect
 </code></pre>
 ###### Commit message example (-k option)
-<pre><code> //patch -i "Github URL" -o "local directory path"/"ProjectName"/patch -ik -k "bug keyword"
+<pre><code>//patch -i "Github URL" -o "local directory path"/"ProjectName"/patch -ik -k "bug keyword"
 patch -i https://github.com/facebook/facebook-android-sdk -o /Users/Desktop/juddi/patch -ik
 patch -i https://github.com/facebook/facebook-android-sdk -o /Users/Desktop/juddi/patch -ik -k help </code></pre>
 
 ### 3. BIC
 
-*Commend* : `bic`
+*Command* : `bic`
 (Same with patch option table)
 
 |  SZZ Option  |    Description   |
@@ -160,19 +152,28 @@ patch -i https://github.com/facebook/facebook-android-sdk -o /Users/Desktop/judd
 - `-z` option is not required.
 
 ###### Jira example (BSZZ)
-<pre><code>  //bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ij -jk "Jira Key"</code></pre>
+<pre><code>//bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ij -jk "Jira Key" -z "SZZ Mode"
+bic -i https://github.com/apache/juddi -o /Users/Desktop/juddi/patch -ij -jk JUDDI</code></pre>
+</code></pre>
 ###### Github example (BSZZ)
-<pre><code>  //bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ig -l "issue keyword"</code></pre>
+<pre><code>//bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ig -l "issue keyword"
+bic -i https://github.com/google/guava -o /Users/Desktop/camel-quarkus/patch -ig -l type=defect</code></pre>
 ###### Commit message example (BSZZ)
-<pre><code>  //bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ik -k "bug keyword"</code></pre>
+<pre><code>//bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ik -k "bug keyword"
+bic -i https://github.com/facebook/facebook-android-sdk -o /Users/Desktop/juddi/patch -ik </code></pre>
 ###### AG-SZZ and B-SZZ example (Jira)
-<pre><code> //bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ij -jk "Jira Key" -z BSZZ
- //bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ij -jk "Jira Key" -z AGSZZ</code></pre>
+<pre><code>//bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ij -jk "Jira Key" -z BSZZ
+bic -i https://github.com/apache/juddi -o /Users/Desktop/juddi/patch -ij -jk JUDDI
+bic -i https://github.com/apache/juddi -o /Users/Desktop/juddi/patch -ij -jk JUDDI -z BSZZ
+
+//bic -i "Github URL" -o "local directory path"/"ProjectName"/patch -ij -jk "Jira Key" -z AGSZZ
+bic -i https://github.com/apache/juddi -o /Users/Desktop/juddi/patch -ij -jk JUDDI -z AGSZZ</code></pre>
+
  
 
 ### 4. Metric
 
-*Commend* : `metric`
+*Command* : `metric`
 
 |  Option  |    Description   |
 |:--------:|:----------------:|
