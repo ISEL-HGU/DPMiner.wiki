@@ -58,6 +58,7 @@ URL 리스트를 추출하기 위해서 GitHub REST API 중 Search API를 사용
 Patch에 해당되는 BFC (Bug Fix Commits) 를 수집한 뒤, BFC에 대하여 SZZ알고리즘을 적용하여 BIC(Bug Introducing Commits) 를 수집한다. 본 프레임워크는 2개의 SZZ 알고리즘은 제시한다. 
 
 - **B-SZZ**
+  
   B-SZZ 알고리즘은 버그를 수정한 커밋의 수정된 라인에 git blame을 실행하여 버그가 유입된 커밋을 찾는 알고리즘이다.
 
   
